@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from app.routers import users
+from app.routers import posts
 from django.core.asgi import get_asgi_application
 from mysite.asgi import django_app
 
@@ -9,7 +9,7 @@ app = FastAPI(debug=True)
 
 
 
-app.include_router(users.router)
+# app.include_router(posts.router)
 
 # routers
 # fastapi_app.include_router(health_router, tags=["health"], prefix="/health")
