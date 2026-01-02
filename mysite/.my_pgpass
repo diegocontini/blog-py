@@ -1,1 +1,1 @@
-localhost:5432:NAME:USER:PASSWORD
+localhost:5432:blog_db:blog_user:blog_password
