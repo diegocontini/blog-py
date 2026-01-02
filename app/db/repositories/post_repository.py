@@ -1,6 +1,6 @@
 from typing import List, Optional
 from django.core.exceptions import ObjectDoesNotExist
-from app.db.models.post import Post
+from app.models.models import Post
 
 
 class PostRepository:
