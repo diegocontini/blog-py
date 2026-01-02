@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional
+from asgiref.sync import sync_to_async
 from app.db.repositories.post_repository import PostRepository
 
 
@@ -31,7 +32,7 @@ class PostResponse(BaseModel):
 @router.get("/posts/", tags=["posts"], response_model=List[PostResponse])
 async def get_posts():
     """Get all posts"""
-    posts = PostRepository.get_all()
+    posts = await sync_to_async(PostRepository.get_all)()
     return [
         PostResponse(
             id=post.id,
@@ -46,7 +47,7 @@ async def get_posts():
 @router.get("/posts/{post_id}", tags=["posts"], response_model=PostResponse)
 async def get_post(post_id: int):
     """Get a post by ID"""
-    post = PostRepository.get_by_id(post_id)
+    post = await sync_to_async(PostRepository.get_by_id)(post_id)
     if not post:
         raise HTTPException(status_code=404, detail="Post not found")
     return PostResponse(
@@ -61,7 +62,7 @@ async def get_post(post_id: int):
 @router.post("/posts/", tags=["posts"], response_model=PostResponse, status_code=201)
 async def create_post(post_data: PostCreate):
     """Create a new post"""
-    post = PostRepository.create(title=post_data.title, content=post_data.content)
+    post = await sync_to_async(PostRepository.create)(title=post_data.title, content=post_data.content)
     return PostResponse(
         id=post.id,
         title=post.title,
@@ -74,7 +75,7 @@ async def create_post(post_data: PostCreate):
 @router.put("/posts/{post_id}", tags=["posts"], response_model=PostResponse)
 async def update_post(post_id: int, post_data: PostUpdate):
     """Update a post by ID"""
-    post = PostRepository.update(post_id, title=post_data.title, content=post_data.content)
+    post = await sync_to_async(PostRepository.update)(post_id, title=post_data.title, content=post_data.content)
     if not post:
         raise HTTPException(status_code=404, detail="Post not found")
     return PostResponse(
@@ -89,7 +90,7 @@ async def update_post(post_id: int, post_data: PostUpdate):
 @router.delete("/posts/{post_id}", tags=["posts"], status_code=204)
 async def delete_post(post_id: int):
     """Delete a post by ID"""
-    deleted = PostRepository.delete(post_id)
+    deleted = await sync_to_async(PostRepository.delete)(post_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="Post not found")
     return None
