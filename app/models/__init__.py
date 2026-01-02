@@ -1,3 +1,3 @@
-from .models import Post
+from .post import Post
 
 __all__ = ['Post']

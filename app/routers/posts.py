@@ -2,7 +2,9 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional
 from asgiref.sync import sync_to_async
-from app.db.repositories.post_repository import PostRepository
+
+from app.repositories.post_repository import PostRepository
+
 
 
 router = APIRouter()
