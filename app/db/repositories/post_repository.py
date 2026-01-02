@@ -1,7 +1,7 @@
 from typing import List, Optional
 from django.core.exceptions import ObjectDoesNotExist
 
-from app.models.post import Post
+from app.db.models.post import Post
 
 
 

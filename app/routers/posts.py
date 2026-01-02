@@ -3,7 +3,7 @@ from pydantic import BaseModel
 from typing import List, Optional
 from asgiref.sync import sync_to_async
 
-from app.repositories.post_repository import PostRepository
+from app.db.repositories.post_repository import PostRepository
 
 
 
